@@ -1,17 +1,19 @@
 import RatingStars from "@/components/RatingStars";
-import { StyleSheet, Text, View } from "react-native";
+import { Button, StyleSheet, Text, View } from "react-native";
 
 interface TripCardProps {
   title: string;
   destination: string;
   date: string;
   rating: number;
+  onUsun: () => void;
 }
 export default function TripCard({
   title,
   destination,
   date,
   rating,
+  onUsun,
 }: TripCardProps) {
   return (
     <View style={styles.card}>
@@ -19,6 +21,7 @@ export default function TripCard({
       <Text style={styles.destination}>{destination}</Text>
       <Text style={styles.date}>{date}</Text>
       <RatingStars rating={rating} />
+      <Button title="Usuń" onPress={() => onUsun()} color="red" />
     </View>
   );
 }
