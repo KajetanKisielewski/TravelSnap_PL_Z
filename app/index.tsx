@@ -1,82 +1,123 @@
 import TripCard from "@/components/TripCard";
-import React from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import React, { useState } from "react";
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+} from "react-native";
 
-const TRIP_DATA = [
-  {
-    title: "Wedrówka po Tatrach",
-    destination: "Zakopane, Polska",
-    date: "12.05.2025",
-    rating: 5,
-  },
-  {
-    title: "Relaks na plazy",
-    destination: "Barcelona, Hiszpania",
-    date: "20.06.2025",
-    rating: 4,
-  },
-  {
-    title: "Miejskie zwiedzanie",
-    destination: "Berlin, Niemcy",
-    date: "05.07.2025",
-    rating: 5,
-  },
-  {
-    title: "Weekend nad jeziorem",
-    destination: "Mazury, Polska",
-    date: "15.08.2025",
-    rating: 5,
-  },
-];
+interface Trip {
+  id: string;
+  title: string;
+  destination: string;
+  date: string;
+  rating: number;
+}
 
-const HomeScreen = () => {
+export default function HomeScreen() {
+  const [title, setTitle] = useState("");
+  const [destination, setDestination] = useState("");
+  const [date, setDate] = useState("");
+  const [rating, setRating] = useState(0);
+  const [trips, setTrips] = useState<Trip[]>([]);
+
+  const handleAddTrip = () => {
+    if (!title.trim() || !destination.trim()) return;
+    const newTrip: Trip = {
+      id: Date.now().toString(),
+      title,
+      destination,
+      date,
+      rating,
+    };
+
+    setTrips([...trips, newTrip]);
+    setTitle("");
+    setDestination("");
+    setDate("");
+    setRating(0);
+  };
+  const handleUsun = (id: string) => {
+    setTrips(trips.filter((trip) => trip.id !== id));
+  };
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>TravelSnap</Text>
-      <Text style={styles.subtitle}>
-        Twoje podróże, Twoje wspomnienia - wszystko w jednym miejscu!
-      </Text>
-      <Text style={styles.author}>Autor: Daniel Świątek</Text>
-      <ScrollView>
-        {TRIP_DATA.map((trip) => (
-          <TripCard
-            key={trip.title}
-            title={trip.title}
-            destination={trip.destination}
-            date={trip.date}
-            rating={trip.rating}
-          />
-        ))}
-      </ScrollView>
-    </View>
+    <ScrollView style={styles.container}>
+      <Text style={styles.heading}>TravelSnap</Text>
+
+      <TextInput
+        style={styles.input}
+        placeholder="Tytul podrozy"
+        value={title}
+        onChangeText={setTitle}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Destynacja"
+        value={destination}
+        onChangeText={setDestination}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Data"
+        value={date}
+        onChangeText={setDate}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Ocena (0-5)"
+        value={rating.toString()}
+        onChangeText={(text) => setRating(Number(text))}
+        keyboardType="numeric"
+      />
+      <Pressable style={styles.addBtn} onPress={handleAddTrip}>
+        <Text style={styles.addText}>Dodaj Podróż</Text>
+      </Pressable>
+      {trips.map((trip) => (
+        <TripCard
+          key={trip.id}
+          title={trip.title}
+          destination={trip.destination}
+          date={trip.date}
+          rating={trip.rating}
+          onUsun={() => handleUsun(trip.id)}
+        />
+      ))}
+    </ScrollView>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 20,
-    top: 40,
+    padding: 16,
+    backgroundColor: "#F0F4F8",
   },
-  title: {
-    fontSize: 32,
+  heading: {
+    fontSize: 28,
     fontWeight: "bold",
-    color: "#1a1a2e",
+    marginBottom: 16,
+    marginTop: 48,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: "#CED4DA",
+    borderRadius: 8,
+    backgroundColor: "#FFF",
     marginBottom: 8,
   },
-  subtitle: {
-    fontSize: 18,
-    color: "#e94560",
-    marginBottom: 12,
+  addBtn: {
+    backgroundColor: "#61DAFB",
+    padding: 14,
+    borderRadius: 8,
+    alignItems: "center",
+    marginTop: 4,
+    marginBottom: 16,
   },
-  author: {
+  addText: {
     fontSize: 16,
-    color: "#888",
-    fontStyle: "italic",
+    fontWeight: "bold",
+    color: "#0A1628",
   },
 });
-
-export default HomeScreen;

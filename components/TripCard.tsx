@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import RatingStars from "./RatingStars";
 
 interface TripCardProps {
@@ -7,15 +7,27 @@ interface TripCardProps {
   destination: string;
   date: string;
   rating: number;
+  onUsun?: () => void;
 }
 
-const TripCard = ({ title, destination, date, rating }: TripCardProps) => {
+const TripCard = ({
+  title,
+  destination,
+  date,
+  rating,
+  onUsun,
+}: TripCardProps) => {
   return (
     <View style={styles.card}>
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.destination}>{destination}</Text>
       <Text style={styles.date}>{date}</Text>
       <RatingStars rating={rating} />
+      {onUsun && (
+        <Pressable onPress={onUsun}>
+          <Text style={{ color: "red", marginTop: 8 }}>Usuń</Text>
+        </Pressable>
+      )}
     </View>
   );
 };
