@@ -5,10 +5,12 @@ interface RatingStarsProps {
   rating: number;
 }
 
-const RatingStars: React.FC<RatingStarsProps> = ({ rating }) => {
+const RatingStars = ({ rating }: RatingStarsProps) => {
   const maxStars = 5;
 
-  const stars = "★".repeat(rating) + "☆".repeat(maxStars - rating);
+  const safeRating = Math.max(0, Math.min(rating, maxStars));
+
+  const stars = "★".repeat(safeRating) + "☆".repeat(maxStars - safeRating);
 
   return (
     <View style={styles.container}>
