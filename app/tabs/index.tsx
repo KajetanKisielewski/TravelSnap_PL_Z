@@ -1,4 +1,7 @@
+import EmptyState from "@/components/EmptyState";
+import ScreenHeader from "@/components/ScreenHeader";
 import TripCard from "@/components/TripCard";
+import { Colors } from "@/constants/Colors";
 import { useState } from "react";
 import {
   Pressable,
@@ -6,6 +9,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  View,
 } from "react-native";
 
 interface Trip {
@@ -46,84 +50,88 @@ export default function HomeScreen() {
   };
 
   return (
-    <ScrollView style={styles.container}>
-      <Text style={styles.heading}>TravelSnap</Text>
-
-      <TextInput
-        style={styles.input}
-        placeholder="Tytuł podróży..."
-        value={title}
-        onChangeText={setTitle}
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Destynacja..."
-        value={destination}
-        onChangeText={setDest}
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Data (e.g. 2024-07.)..."
-        value={date}
-        onChangeText={setDate}
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Ocena (w zakresie 1-5)..."
-        value={rating}
-        onChangeText={setRating}
-        keyboardType="numeric"
-      />
-
-      <Pressable style={styles.addBtn} onPress={handleAddTrip}>
-        <Text style={styles.addText}>+Dodaj podróż</Text>
-      </Pressable>
-
-      {trips.map((trip) => (
-        <TripCard
-          key={trip.id}
-          title={trip.title}
-          destination={trip.destination}
-          date={trip.date}
-          rating={trip.rating}
-          onUsun={() => handleUsun(trip.id)}
+    <ScrollView
+      style={{ flex: 1, backgroundColor: Colors.background }}
+      contentContainerStyle={{ padding: 16 }}
+    >
+      <ScreenHeader tripCount={trips.length} />
+      <View style={{ backgroundColor: Colors.card }}>
+        <Text style={{ fontSize: 20, color: Colors.textPrimary }}>
+          Dodaj podróż
+        </Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Tytuł podróży..."
+          placeholderTextColor={Colors.textSecondary}
+          value={title}
+          onChangeText={setTitle}
         />
-      ))}
+
+        <TextInput
+          style={styles.input}
+          placeholder="Destynacja..."
+          placeholderTextColor={Colors.textSecondary}
+          value={destination}
+          onChangeText={setDest}
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Data (e.g. 2024-07.)..."
+          placeholderTextColor={Colors.textSecondary}
+          value={date}
+          onChangeText={setDate}
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Ocena (w zakresie 1-5)..."
+          placeholderTextColor={Colors.textSecondary}
+          value={rating}
+          onChangeText={setRating}
+          keyboardType="numeric"
+        />
+
+        <Pressable style={styles.addBtn} onPress={handleAddTrip}>
+          <Text style={styles.addText}>+Dodaj podróż</Text>
+        </Pressable>
+      </View>
+      {trips.length === 0 ? (
+        <EmptyState />
+      ) : (
+        trips.map((trip) => (
+          <TripCard
+            key={trip.id}
+            title={trip.title}
+            destination={trip.destination}
+            date={trip.date}
+            rating={trip.rating}
+            onUsun={() => handleUsun(trip.id)}
+          />
+        ))
+      )}
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 16,
-    backgroundColor: "#F0F4F8",
-  },
-  heading: {
-    fontSize: 28,
-    fontWeight: "bold",
-    marginBottom: 16,
-    marginTop: 48,
-  },
   input: {
     borderWidth: 1,
-    borderColor: "#CED4DA",
+    borderColor: Colors.inputBorder,
     borderRadius: 8,
     padding: 12,
     fontSize: 16,
-    backgroundColor: "#FFF",
+    color: Colors.textPrimary,
+    backgroundColor: Colors.inputBg,
     marginBottom: 8,
   },
   addBtn: {
-    backgroundColor: "#61DAFB",
+    backgroundColor: Colors.accent,
     padding: 14,
-    borderRadius: 8,
+    borderRadius: 12,
     alignItems: "center",
     marginTop: 4,
     marginBottom: 16,
   },
-  addText: { fontSize: 16, fontWeight: "bold", color: "#0A1628" },
+  addText: { fontSize: 16, fontWeight: "bold", color: Colors.textPrimary },
 });

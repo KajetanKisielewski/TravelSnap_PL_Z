@@ -1,5 +1,7 @@
-import RatingStars from "@/components/RatingStars";
-import { Button, StyleSheet, Text, View } from "react-native";
+import StarRating from "@/components/StarRating";
+import { Colors } from "@/constants/Colors";
+import { Ionicons } from "@expo/vector-icons";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 interface TripCardProps {
   title: string;
@@ -17,29 +19,50 @@ export default function TripCard({
 }: TripCardProps) {
   return (
     <View style={styles.card}>
-      <Text style={styles.title}>{title}</Text>
-      <Text style={styles.destination}>{destination}</Text>
-      <Text style={styles.date}>{date}</Text>
-      <RatingStars rating={rating} />
-      <Button title="Usuń" onPress={() => onUsun()} color="red" />
+      <View style={styles.header}>
+        <Ionicons name="location" size={20} color="#E94560" />
+        <View style={{ marginLeft: 8 }}>
+          <Text style={styles.title}>{title}</Text>
+          <Text style={styles.destination}>{destination}</Text>
+        </View>
+      </View>
+      <View style={styles.dateRow}>
+        <Ionicons name="calendar" size={14} color="#61DAFB" />
+        <Text style={styles.dateText}>{date}</Text>
+      </View>
+      <StarRating style={styles.stars} rating={rating} />
+      <Pressable style={styles.delete} onPress={() => onUsun()}>
+        <Text>Usuń</Text>
+      </Pressable>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 12,
+    backgroundColor: Colors.card,
+    borderRadius: 16,
     padding: 16,
-    marginHorizontal: 16,
-    marginVertical: 8,
+    marginBottom: 12,
+
     shadowColor: "#000",
-    shadowOpacity: 0.1,
+    shadowOpacity: 0.2,
     shadowRadius: 8,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 3,
+    elevation: 4,
   },
-  title: { fontSize: 18, fontWeight: "bold" },
-  destination: { fontSize: 14, color: "#61DAFB", marginTop: 4 },
-  date: { fontSize: 12, color: "#8B95A5", marginTop: 4 },
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 12,
+  },
+  title: { fontSize: 18, fontWeight: "bold", color: Colors.textPrimary },
+  destination: { color: Colors.textSecondary, fontSize: 13, marginTop: 4 },
+  dateRow: { flexDirection: "row", alignItems: "center", marginBottom: 8 },
+  dateText: { color: Colors.textSecondary, fontSize: 13, marginTop: 4 },
+  delete: {
+    backgroundColor: Colors.accent + "26",
+    borderRadius: 12,
+    padding: 6,
+  },
+  stars: { flexDirection: "row", gap: 2 },
 });
